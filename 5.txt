@@ -1,0 +1,42 @@
+The strategy involves dropping the first egg at decreasing intervals. Let n be the maximum number of drops we are allowed in the worst case.
+
+First Drop: Drop the first egg from floor n.
+
+If it breaks: You have n-1 drops left. You must check floors 1 to n-1 one by one with the second egg. The total drops in this worst-case scenario would be 1 + (n-1) = n.
+
+If it does not: next drop should be from floor n + (n-1).
+
+Second Drop: Drop the first egg from floor n + (n-1).
+
+If it breaks: You have n-2 drops left. You must check the n-2 floors between your previous drop (n) and this one (n + n-1) with the second egg. The total drops are 2 + (n-2) = n.
+
+We continue this pattern where the sum of the intervals must cover all 100 floors:
+n + (n-1) + (n-2) + ... + 1 >= 100
+
+This is the formula for the sum of an arithmetic series: n * (n + 1) / 2 >= 100.
+
+To find n, we solve the inequality:
+
+n * (n + 1) >= 200
+
+Trying values for n:
+
+If n = 13, 13 * 14 = 182 (Not enough)
+
+If n = 14, 14 * 15 = 210 (Sufficient)
+
+The minimum number of drops to guarantee a solution is 14.
+
+The Strategy:
+
+1st Drop: Floor 14
+
+2nd Drop: Floor 27 (14 + 13)
+
+3rd Drop: Floor 39 (27 + 12)
+
+4th Drop: Floor 50 (39 + 11)
+
+...and so on.
+
+This ensures that no matter when the first egg breaks, you will find the correct floor in a maximum of 14 total drops.
